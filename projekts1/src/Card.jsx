@@ -3,7 +3,6 @@ import { useState } from 'react';
 
 function Card({name,text,image,link,active,onClick }) {
 
-   
 
     let [showImage, setShowImage] = useState(true);
     let [buttonText, setButtonText] = useState("Paslēpt attēlu");
