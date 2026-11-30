@@ -16,10 +16,6 @@ function Grid() {
     let handleClick = (id) => {
         setActive(id)
     }
-
-    let getImage = (id)=>{
-        
-    }
     useEffect(() => {
 
         client.getEntries({ content_type: 'web9React' })
@@ -46,7 +42,7 @@ function Grid() {
                             <Card
                                 name={item.fields.productTitle}
                                 // text={item.fields.productDescription}
-                                image={item.fields.pictures}
+                                images={item.fields.pictures}
                                 link={item.url}
                                 active={active === i}
                                 assets={assets}
