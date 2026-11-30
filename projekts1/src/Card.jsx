@@ -1,12 +1,33 @@
 import { useState } from 'react';
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import ReactSlick from "react-slick";
+const Slider = ReactSlick.default || ReactSlick;
+
+
 
 
 function Card({ name, text, images, assets, link, active, onClick }) {
+
+
+
+
     let [showImage, setShowImage] = useState(true);
     let [buttonText, setButtonText] = useState("Paslēpt attēlu");
 
     let [cardText, setCardText] = useState(text)
 
+
+    // Slick carousel settings
+
+      const settings = {
+            dots: true,
+            infinite: true,
+            speed: 500,
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            autoplay:true,
+  };
 
     const getImage = (id) => {
         const items = Array.isArray(assets?.items) ? assets.items : [];
@@ -14,6 +35,7 @@ function Card({ name, text, images, assets, link, active, onClick }) {
         const url = matchedAsset?.fields?.file?.url;
         return url ? `https:${url}` : null;
     };
+
 
     let handleImage = () => {
         setShowImage(!showImage)
@@ -38,13 +60,22 @@ function Card({ name, text, images, assets, link, active, onClick }) {
         <>
             <div className={`border-2 p-3 rounded-md ${active ? 'bg-blue-200' : ''}`} onClick={onClick}>
                 <h3>{name}</h3>
-                {
+
+                 <Slider {...settings}>
+                     {
                     showImage == true &&
 
                     images.map((image, i) => {
-                        return (<img src={getImage(image.sys.id)} />)
+                        return (
+                        <div key={i}>
+                            <img src={getImage(image.sys.id)}/>
+                        </div>    
+                     )
                     })
-                }
+                  }
+
+                 </Slider>
+               
                 <button onClick={handleImage}>{buttonText}</button><br />
                 <input type="text" id="" placeholder='Ievadi tekstu' onInput={handleTextInput} />
                 <p>{cardText}</p>
