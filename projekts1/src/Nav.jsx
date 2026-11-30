@@ -2,7 +2,7 @@ import Logo from "./Logo";
 import {Link} from 'react-router-dom';
 import {navObj} from './data/NavData'
 function Navigacija() {
-
+    
 
 
 
